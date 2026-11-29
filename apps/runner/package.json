@@ -1,0 +1,12 @@
+{
+  "name": "@toolsmith/runner",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Real-agent traffic for Toolsmith experiments.",
+  "dependencies": {
+    "@toolsmith/shopdesk": "*",
+    "@anthropic-ai/sdk": "^1.6.0",
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  }
+}

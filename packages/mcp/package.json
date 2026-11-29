@@ -1,0 +1,30 @@
+{
+  "name": "@toolsmith/mcp",
+  "version": "0.1.0",
+  "description": "Serve MCP tool copy from Flagsmith flags per agent session and measure what agents do with it.",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "flagsmith",
+    "experimentation",
+    "ab-testing",
+    "ai-agents"
+  ],
+  "peerDependencies": {
+    "@flagsmith/nodejs": "^9.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@flagsmith/nodejs": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
+}

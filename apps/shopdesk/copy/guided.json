@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "tools": {
+    "find_customer": {
+      "description": "Look up customers by name, email or customer ID. Use this first whenever a request mentions a person: every other tool needs a customer_id (format CUS-1234) or an order_id, never a name. Returns up to 5 matches with customer_id, name, email and city. If several customers match, choose by email or city; if none match, retry with a shorter query such as the surname alone.",
+      "params": {
+        "query": "Part of the customer's name or email, or an exact customer ID. Examples: \"Priya\", \"sharma\", \"priya.sharma@example.com\", \"CUS-1004\"."
+      }
+    },
+    "list_orders": {
+      "description": "List one customer's orders, newest first, with order_id, placed_at (YYYY-MM-DD), status, total (integer paise) and item names. Call find_customer first to get the customer_id. Use this to find the right order when a request describes it by date, item or status instead of giving an order_id, e.g. \"my order from October\" or \"the order that hasn't shipped\". Statuses: processing (not yet shipped), shipped (in transit), delivered, cancelled.",
+      "params": {
+        "customer_id": "Customer ID from find_customer, format CUS-1234. Not a name or an email address.",
+        "status": "Optional filter: processing, shipped, delivered or cancelled."
+      }
+    },
+    "get_order": {
+      "description": "Get one order's full details: status, line items (line_id, name, qty, unit_price and line_total in integer paise, amount already refunded), order total, refundable balance and shipping address. Call this before refund_order to find the line_id of a specific item and the exact amount to refund.",
+      "params": {
+        "order_id": "Order ID, format ORD-10042 (five digits), from list_orders or from the customer's message."
+      }
+    },
+    "refund_order": {
+      "description": "Refund money to the customer's original payment method for a delivered order, or for a shipped order that never arrived. Refund the whole order (omit line_id) or one item (pass its line_id from get_order). All amounts are integers in paise (1 rupee = 100 paise): ₹125.50 → 12550 and ₹1,299 → 129900; never send rupees or decimals. The amount cannot exceed the refundable balance shown by get_order. Do not use this for processing or cancelled orders: use escalate_to_human instead.",
+      "params": {
+        "order_id": "Order ID, format ORD-10042.",
+        "amount": "Amount to refund as an integer number of paise. Examples: ₹249.50 → 24950; a full refund of a ₹1,899.00 item → 189900. To refund a whole item, use its line_total from get_order.",
+        "reason": "Exactly one of: damaged (arrived broken or defective), not_delivered (a shipped order never arrived), wrong_item (the customer received a different item), changed_mind (the customer no longer wants it). Free text is rejected.",
+        "line_id": "Optional. The line_id (e.g. LI-2) of the single item being refunded, from get_order. Omit it to refund against the whole order."
+      }
+    },
+    "update_shipping_address": {
+      "description": "Change where an order will be delivered. Only works while the order status is processing (not yet shipped); for shipped or delivered orders the address can no longer change, so use escalate_to_human. This replaces the whole address, so send every field.",
+      "params": {
+        "order_id": "Order ID, format ORD-10042, of an order whose status is processing.",
+        "line1": "Street address, e.g. \"14 MG Road, Indiranagar\".",
+        "city": "City name, e.g. \"Bengaluru\".",
+        "postal_code": "Postal or PIN code as a string, e.g. \"560001\".",
+        "country_code": "Two-letter ISO 3166-1 alpha-2 country code: IN for India, GB for the United Kingdom, US for the United States, AE for the United Arab Emirates, SG for Singapore. Never the country's name."
+      }
+    },
+    "issue_store_credit": {
+      "description": "Give a customer store credit: a balance for future purchases, not a refund to their card. Needs the customer_id from find_customer. The amount is an integer in paise (₹500 → 50000) and at most 1000000 (₹10,000). The expiry date must be after today and within 365 days of today.",
+      "params": {
+        "customer_id": "Customer ID from find_customer, format CUS-1234.",
+        "amount": "Credit amount as an integer number of paise: ₹500 → 50000, ₹250.75 → 25075.",
+        "expires_on": "Last day the credit can be used, as YYYY-MM-DD (e.g. 2026-12-31). Work relative dates out from today's date: \"end of next month\" means the last day of next month."
+      }
+    },
+    "escalate_to_human": {
+      "description": "Hand the request to a human support agent when no tool can do it correctly: refunds for processing or cancelled orders, address changes after an order has shipped, or anything else outside your tools. Do this instead of forcing another tool. Include the order_id when the request is about one order.",
+      "params": {
+        "summary": "One or two sentences on what the customer wants and why you could not do it, e.g. \"Customer wants a refund for cancelled order ORD-10090; refunds on cancelled orders need a human.\"",
+        "order_id": "Optional order ID (format ORD-10042) that the request is about."
+      }
+    }
+  }
+}

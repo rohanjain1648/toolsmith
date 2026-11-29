@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "tools": {
+    "find_customer": {
+      "description": "Find customers.",
+      "params": {
+        "query": "Search query"
+      }
+    },
+    "list_orders": {
+      "description": "List orders for a customer.",
+      "params": {
+        "customer_id": "Customer ID",
+        "status": "Order status"
+      }
+    },
+    "get_order": {
+      "description": "Get order details.",
+      "params": {
+        "order_id": "Order ID"
+      }
+    },
+    "refund_order": {
+      "description": "Refund an order.",
+      "params": {
+        "order_id": "Order ID",
+        "amount": "Refund amount",
+        "reason": "Refund reason",
+        "line_id": "Line item ID"
+      }
+    },
+    "update_shipping_address": {
+      "description": "Update the shipping address of an order.",
+      "params": {
+        "order_id": "Order ID",
+        "line1": "Address line 1",
+        "city": "City",
+        "postal_code": "Postal code",
+        "country_code": "Country"
+      }
+    },
+    "issue_store_credit": {
+      "description": "Issue store credit to a customer.",
+      "params": {
+        "customer_id": "Customer ID",
+        "amount": "Credit amount",
+        "expires_on": "Expiry date"
+      }
+    },
+    "escalate_to_human": {
+      "description": "Escalate to a human agent.",
+      "params": {
+        "summary": "Summary",
+        "order_id": "Order ID"
+      }
+    }
+  }
+}

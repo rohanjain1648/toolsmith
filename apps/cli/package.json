@@ -1,0 +1,14 @@
+{
+  "name": "@toolsmith/cli",
+  "version": "0.1.0",
+  "private": true,
+  "description": "toolsmith: set up, inspect and ship Flagsmith experiments on MCP tool copy.",
+  "type": "module",
+  "bin": {
+    "toolsmith": "./src/main.ts"
+  },
+  "dependencies": {
+    "@toolsmith/flagsmith-admin": "*",
+    "@toolsmith/shopdesk": "*"
+  }
+}

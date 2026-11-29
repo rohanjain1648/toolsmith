@@ -1,0 +1,14 @@
+{
+  "name": "@toolsmith/flagsmith-admin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Typed client for the Flagsmith Admin and Experimentation API, with idempotent experiment setup and results interpretation.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing/fake-admin-api.ts"
+  },
+  "dependencies": {
+    "@toolsmith/stats": "*"
+  }
+}

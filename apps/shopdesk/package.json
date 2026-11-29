@@ -1,0 +1,27 @@
+{
+  "name": "@toolsmith/shopdesk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ShopDesk: a customer-support MCP server whose tool copy is A/B tested with Flagsmith.",
+  "type": "module",
+  "exports": {
+    "./types": "./src/server/types.ts",
+    "./tasks": "./src/tasks/index.ts",
+    "./domain": "./src/domain/index.ts",
+    "./server": "./src/server/app.ts"
+  },
+  "scripts": {
+    "start": "tsx src/main.ts"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6"
+  },
+  "dependencies": {
+    "@toolsmith/flagsmith-admin": "*",
+    "@toolsmith/mcp": "*",
+    "@toolsmith/stats": "*",
+    "@flagsmith/nodejs": "^9.3.0",
+    "express": "^5.2.1",
+    "zod": "^4.6.7"
+  }
+}
